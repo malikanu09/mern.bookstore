@@ -1,55 +1,72 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 function Login() {
+  const navigate = useNavigate();
+
+  const closeModal = () => {
+    const modal = document.getElementById("my_modal_1");
+    if (modal) {
+      modal.close(); 
+    }
+    navigate("/"); 
+  };
+
   return (
-    <>
-      <div>
-        {/* Open the modal using document.getElementById('my_modal_1').showModal() */}
+    <div>
+      {/* DHAYN DEIN: 'modal-open' class hata di hai */}
+      <dialog id="my_modal_1" className="modal">
+        <div className="modal-box relative">
+          
+         
+          <button
+            onClick={closeModal}
+            className="btn btn-sm btn-circle btn-ghost absolute right-2 top-2"
+          >
+            ✕
+          </button>
 
-        <dialog id="my_modal_1" className="modal">
-          <div className="modal-box">
-            <Link to= "/"  className="btn btn-s btn-circle btn-ghost absolute right-2 top-2">
-            x
-            </Link>
-
+          <h3 className="font-bold text-lg">Login</h3>
+          <form method="dialog">
             <div className="mt-4 space-y-2">
               <span>Email</span>
               <input
                 type="email"
-                placeholder="Enter your Email"
-                className="w-full px-5 py-2 border rounded-md outline-none"
+                placeholder="Enter your email"
+                className="w-full px-3 py-2 border rounded-md outline-none"
+                required
               />
             </div>
-
             <div className="mt-4 space-y-2">
               <span>Password</span>
               <input
                 type="password"
                 placeholder="Enter your password"
-                className="w-full px-5 py-2 border rounded-md outline-none"
+                className="w-full px-3 py-2 border rounded-md outline-none"
+                required
               />
             </div>
-
-            <div className="flex justify-around mt-4 items-center">
-              <button className="bg-pink-500 text-white rounded-md px-3 py-1 hover:bg-pink-700 duration-200">
+            <div className="flex justify-between mt-6 items-center">
+              <button className="bg-pink-500 text-white px-4 py-2 rounded-md hover:bg-pink-700">
                 Login
               </button>
               <p>
-                Not registered? <br />
-                <Link to ="/signup" className="text-blue-500 cursor-pointer">Signup</Link>
+                Not registered?{" "}
+                <span 
+                  className="underline text-blue-500 cursor-pointer"
+                  onClick={() => {
+                    document.getElementById("my_modal_1").close();
+                    navigate("/signup");
+                  }}
+                >
+                  Signup
+                </span>
               </p>
             </div>
-
-            <div className="modal-action mt-4">
-              <form method="dialog">
-                <button className="btn">Close</button>
-              </form>
-            </div>
-          </div>
-        </dialog>
-      </div>
-    </>
+          </form>
+        </div>
+      </dialog>
+    </div>
   );
 }
 

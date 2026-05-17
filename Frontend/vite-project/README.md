@@ -1,16 +1,59 @@
-# React + Vite
+# 📚 MERN Bookstore Application
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A full-stack, responsive Bookstore web application built using the **MERN Stack** (MongoDB, Express.js, React, Node.js). The application provides an intuitive user interface for searching, filtering, and managing books, backed by a secure and scalable REST API with JWT authentication.
 
-Currently, two official plugins are available:
+[![GitHub Repository](https://img.shields.io/badge/GitHub-Repository-181717?style=flat-square&logo=github)](https://github.com/malikanu09/mern.bookstore)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+---
 
-## React Compiler
+## 🚀 Key Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### 🔐 Authentication & Authorization
+* **Secure Authentication:** User signup and login implemented using **JSON Web Tokens (JWT)** and **bcryptjs** for secure password hashing.
+* **Persistent Sessions:** State management ensuring a seamless user experience across page reloads.
 
-## Expanding the ESLint configuration
+### 📖 Book Management & Navigation
+* **Dynamic Book Filtering:** Users can effortlessly filter books by categories (e.g., Fiction, Tech, History) and genres.
+* **Real-time Search:** Instantly find books by title, author, or description using an optimized search mechanism.
+* **CRUD Operations:** Authenticated users or admins can Add, View, Update, and Delete book listings dynamically.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### 🎨 User Interface & Design
+* **Modern UI:** Crafted beautifully using **React** and styled with **Tailwind CSS**.
+* **Responsive Layout:** Optimized perfectly for Mobile, Tablet, and Desktop screens.
+
+---
+
+## 🛠️ Tech Stack Architecture
+
+The repository is structured as a Monorepo containing both the decoupled client and server architectures:
+
+### Frontend
+* **Core Library:** React.js (Vite configuration)
+* **Styling:** Tailwind CSS / PostCSS
+* **Routing:** React Router DOM
+* **State Management & API Calls:** Axios & React Context API
+
+### Backend
+* **Environment:** Node.js
+* **Framework:** Express.js
+* **Database:** MongoDB Atlas (Cloud)
+* **ODM Layer:** Mongoose
+* **Security:** JWT (JSON Web Tokens), Cors, Dotenv
+
+---
+
+## 📂 Repository Structure
+
+```text
+mern.bookstore/
+│
+├── Frontend/               # React client application (Vite setup)
+│   ├── public/             # Static public assets
+│   ├── src/                # Core application components, views, context
+│   └── package.json        # Frontend configuration & scripts
+│
+└── Backend/                # Node.js / Express API server
+    ├── models/             # Database Schemas (User, Book)
+    ├── routes/             # Express API Endpoints (Auth, Books)
+    ├── server.js           # Server entry point
+    └── package.json        # Backend configuration & scripts
